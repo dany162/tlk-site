@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Расчёт стоимости перевозки — ТЛК, Новосибирск</title>
+<meta name="description" content="Рассчитайте стоимость перевозки груза по России: контейнерные, автомобильные и мультимодальные перевозки. ТЛК, Новосибирск.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@600;800&display=swap" rel="stylesheet">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="ТЛК">
+<meta property="og:title" content="Расчёт стоимости перевозки — ТЛК, Новосибирск">
+<meta property="og:description" content="Рассчитайте стоимость перевозки груза по России: контейнерные, автомобильные и мультимодальные перевозки. ТЛК, Новосибирск.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="header">
+  <div class="wrap header__in">
+    <a class="logo" href="index.html" aria-label="TLK — на главную"><img src="img/logo.png" alt="TLK" width="97" height="40"></a>
+    <button class="burger" aria-label="Меню" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="nav">
+      <a href="services.html">Услуги</a>
+      <a href="about.html">О компании</a>
+      <a class="active" href="calculator.html">Расчёт стоимости</a>
+      <a href="contacts.html">Контакты</a>
+    </nav>
+    <div class="header__cta">
+      <a class="phone" href="tel:+73832808054">+7 (383) 280-80-54</a>
+      <a class="btn btn--accent btn--sm" href="calculator.html">Рассчитать</a>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="page-hero">
+    <div class="wrap">
+      <p class="crumbs"><a href="services.html">Услуги</a> / Расчёт стоимости</p>
+      <h1>Расчёт стоимости перевозки</h1>
+      <p class="lead">Ответьте на несколько вопросов о грузе и маршруте. Менеджер посчитает стоимость и свяжется с вами в течение рабочего дня.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap calc">
+      <form class="route route--flat" id="calcForm" novalidate>
+        <ol class="stepper" aria-label="Шаги формы">
+          <li class="on" data-s="1">Маршрут</li>
+          <li data-s="2">Груз</li>
+          <li data-s="3">Контакты</li>
+        </ol>
+
+        <fieldset class="pane" data-pane="1">
+          <legend>Как и куда везём</legend>
+          <div class="choices" role="radiogroup" aria-label="Вид перевозки">
+            <label class="choice"><input type="radio" name="mode" value="container" checked><span>Контейнерная</span></label>
+            <label class="choice"><input type="radio" name="mode" value="auto"><span>Автомобильная</span></label>
+            <label class="choice"><input type="radio" name="mode" value="multi"><span>Мультимодальная</span></label>
+            <label class="choice"><input type="radio" name="mode" value="unknown"><span>Пока не знаю</span></label>
+          </div>
+          <label>Откуда<input name="from" type="text" placeholder="Например, Новосибирск" required></label>
+          <label>Куда<input name="to" type="text" placeholder="Город или пункт назначения" required></label>
+        </fieldset>
+
+        <fieldset class="pane" data-pane="2" hidden>
+          <legend>Что везём</legend>
+          <label>Название груза<input name="cargo" type="text" required></label>
+          <label>Вес груза, кг<input name="weight" type="number" min="1" inputmode="numeric" required></label>
+          <label data-for="container multi">Тип контейнера
+            <select name="container"><option value="">Не знаю, подскажите</option><option>20 футов (F20)</option><option>40 футов (F40)</option><option>Рефрижератор</option></select>
+          </label>
+          <label data-for="auto multi">Тип автомобиля
+            <select name="truck"><option value="">Не знаю, подскажите</option><option>5 тонн</option><option>10 тонн</option><option>20 тонн</option></select>
+          </label>
+          <label>Схема отправки
+            <select name="scheme"><option value="">Не знаю, подскажите</option><option>Склад — склад</option><option>Склад — станция</option><option>Станция — склад</option><option>Станция — станция</option></select>
+          </label>
+          <div class="extras">
+            <span>Дополнительные услуги</span>
+            <label class="check"><input type="checkbox" name="extra" value="Страхование"> Страхование груза</label>
+            <label class="check"><input type="checkbox" name="extra" value="Экспедирование"> Экспедирование</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="pane" data-pane="3" hidden>
+          <legend>Как с вами связаться</legend>
+          <label>Имя<input name="name" type="text" autocomplete="name" required></label>
+          <label>Телефон<input name="phone" type="tel" autocomplete="tel" required></label>
+          <label>E-mail (необязательно)<input name="email" type="email" autocomplete="email"></label>
+          <label>Удобное время для звонка<input name="time" type="text" placeholder="Например, после 14:00"></label>
+          <label class="check"><input type="checkbox" name="agree" required> Согласен на обработку персональных данных</label>
+        </fieldset>
+
+        <p class="form-msg" role="status" aria-live="polite"></p>
+        <div class="calc-actions">
+          <button class="btn btn--ghost" type="button" id="prev" hidden>Назад</button>
+          <button class="btn btn--accent" type="button" id="next">Далее</button>
+        </div>
+      </form>
+
+      <aside class="calc-side">
+        <h2>Что будет дальше</h2>
+        <ul class="ticks">
+          <li>Менеджер ответит в течение рабочего дня</li>
+          <li>Расчёт бесплатный и ни к чему не обязывает</li>
+          <li>Подберём способ перевозки и схему отправки, если вы не уверены</li>
+        </ul>
+        <p class="plain">Срочный вопрос? Звоните <a href="tel:+73832808054"><strong>+7 (383) 280-80-54</strong></a></p>
+      </aside>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="wrap footer__in">
+    <div><img class="footer-logo" src="img/logo.png" alt="TLK" width="97" height="40"><p>630099, г. Новосибирск, ул. Ядринцевская, 68/1, офис 907</p></div>
+    <div><h3>Услуги</h3>
+      <a href="containers.html">Контейнерные перевозки</a>
+      <a href="multimodal.html">Мультимодальные перевозки</a>
+      <a href="auto.html">Автомобильные перевозки</a>
+      <a href="insurance.html">Страхование груза</a></div>
+    <div><h3>Контакты</h3><a href="tel:+73832808054">+7 (383) 280-80-54</a><a href="mailto:info@tlk-nsk.ru">info@tlk-nsk.ru</a></div>
+  </div>
+  <div class="wrap footer__bottom">© 2026 ООО «Транспортно-Логистическая Компания»</div>
+</footer>
+<script src="script.js"></script>
+<script src="calculator.js"></script>
+</body>
+</html>
