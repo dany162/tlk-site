@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
 <title>ТЛК — контейнерные и автомобильные перевозки по России, Новосибирск</title>
 <meta name="description" content="Транспортно-логистическая компания ТЛК: контейнерные, автомобильные и мультимодальные перевозки без посредников. Рассчитайте стоимость онлайн.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Manrope:wght@600;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/inter-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-cyrillic-800-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ru_RU">
@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="concept-bar" role="note">Демонстрационная концепция редизайна. Это не официальный сайт ООО «Транспортно-Логистическая Компания».</div>
 
 <header class="header">
   <div class="wrap header__in">
@@ -51,9 +52,9 @@
         <label>Откуда<input name="from" type="text" placeholder="Новосибирск" required></label>
         <label>Куда<input name="to" type="text" placeholder="Город назначения" required></label>
         <label>Телефон<input name="phone" type="tel" placeholder="+7 ___ ___-__-__" required></label>
+        <label class="check"><input type="checkbox" name="agree" required><span>Я даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и ознакомлен(а) с <a href="privacy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a></span></label>
         <button class="btn btn--accent" type="submit">Рассчитать стоимость</button>
         <p class="form-msg" role="status" aria-live="polite"></p>
-        <p class="note">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных.</p>
       </form>
     </div>
   </section>
@@ -141,7 +142,7 @@
         <label>Имя<input name="name" type="text" required></label>
         <label>Телефон<input name="phone" type="tel" required></label>
         <label>Груз и маршрут<textarea name="cargo" rows="3" placeholder="Что везём, откуда и куда"></textarea></label>
-        <label class="check"><input type="checkbox" name="agree" required> Согласен на обработку персональных данных</label>
+        <label class="check"><input type="checkbox" name="agree" required><span>Я даю <a href="consent.html" target="_blank" rel="noopener">согласие на обработку персональных данных</a> и ознакомлен(а) с <a href="privacy.html" target="_blank" rel="noopener">Политикой конфиденциальности</a></span></label>
         <button class="btn btn--accent" type="submit">Отправить заявку</button>
         <p class="form-msg" role="status" aria-live="polite"></p>
       </form>
@@ -168,9 +169,13 @@
       <a href="mailto:info@tlk-nsk.ru">info@tlk-nsk.ru</a>
     </div>
   </div>
-  <div class="wrap footer__bottom">© 2026 ООО «Транспортно-Логистическая Компания»</div>
+  <div class="wrap footer__bottom">
+    <span>© 2026 ООО «Транспортно-Логистическая Компания». Демонстрационная концепция, не официальный сайт компании.</span>
+    <span class="legal-links"><a href="privacy.html">Политика конфиденциальности</a><a href="consent.html">Согласие на обработку данных</a><button type="button" class="linkbtn" data-cookie-settings>Настройки cookie</button></span>
+  </div>
 </footer>
 
 <script src="script.js"></script>
+<script src="cookies.js"></script>
 </body>
 </html>

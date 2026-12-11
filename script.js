@@ -9,6 +9,14 @@ burger.addEventListener('click', () => {
 // Отправка заявок через Formspree (заявки приходят на почту)
 const FORM_ENDPOINT = 'https://formspree.io/f/meakjwbl';
 
+// Редакция Политики и текста согласия. Меняйте дату, когда меняете эти страницы.
+const POLICY_VERSION = '11.12.2026';
+
+// Телефон: достаточно 10 цифр (например, 9131234567 или +7 913 123-45-67)
+function validPhone(value) {
+  return String(value).replace(/\D/g, '').length >= 10;
+}
+
 async function sendLead(fields, source) {
   const res = await fetch(FORM_ENDPOINT, {
     method: 'POST',
@@ -17,6 +25,8 @@ async function sendLead(fields, source) {
       _subject: 'Заявка с сайта ТЛК: ' + source,
       'Откуда заявка': source,
       ...fields,
+      // Фиксируем факт согласия: когда оно дано и на какую редакцию Политики
+      'Согласие на обработку ПДн': 'дано ' + new Date().toISOString() + ', редакция ' + POLICY_VERSION,
     }),
   });
   if (!res.ok) throw new Error('Ошибка отправки: ' + res.status);
@@ -40,6 +50,14 @@ function handleForm(form, okText) {
         ? 'Подтвердите согласие на обработку данных.'
         : 'Заполните все обязательные поля.';
       empty.focus();
+      return;
+    }
+
+    const phoneField = form.querySelector('[name="phone"]');
+    if (phoneField && !validPhone(phoneField.value)) {
+      msg.classList.add('err');
+      msg.textContent = 'Укажите телефон полностью, например +7 913 123-45-67.';
+      phoneField.focus();
       return;
     }
 

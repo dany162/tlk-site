@@ -38,6 +38,13 @@ function validStep() {
     bad.focus();
     return false;
   }
+  const phone = pane.querySelector('[name="phone"]');
+  if (phone && !validPhone(phone.value)) {
+    msg.classList.add('err');
+    msg.textContent = 'Укажите телефон полностью, например +7 913 123-45-67.';
+    phone.focus();
+    return false;
+  }
   msg.classList.remove('err');
   return true;
 }
@@ -72,8 +79,16 @@ next.addEventListener('click', async () => {
   msg.textContent = 'Отправляем…';
   try {
     await sendLead(fields, 'Расчёт стоимости');
-    form.innerHTML = '<div class="done"><h2>Заявка отправлена</h2><p>Спасибо, ' + (f.get('name') || '') +
-      '! Менеджер свяжется с вами по телефону ' + (f.get('phone') || '') + ' в течение рабочего дня.</p></div>';
+    // Собираем сообщение через textContent: имя от посетителя не попадёт в разметку как код
+    const done = document.createElement('div');
+    done.className = 'done';
+    const title = document.createElement('h2');
+    title.textContent = 'Заявка отправлена';
+    const text = document.createElement('p');
+    text.textContent = 'Спасибо, ' + (f.get('name') || '') + '! Менеджер свяжется с вами по телефону ' +
+      (f.get('phone') || '') + ' в течение рабочего дня.';
+    done.append(title, text);
+    form.replaceChildren(done);
   } catch (err) {
     next.disabled = false;
     msg.classList.add('err');
